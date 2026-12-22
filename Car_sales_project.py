@@ -1,11 +1,23 @@
-# 🔁 Importing Required Libraries
-from multiprocessing.reduction import duplicate  # Unused here; can be removed
+"""Used-car sales analysis with Pandas and NumPy.
+
+Usage:
+    python Car_sales_project.py path/to/car_sales.csv
+
+Expected columns: Brand, Model Name, Model Variant, Car Type, Fuel Type,
+Transmission, Year, Kilometers, Owner, State, Accidental, Price.
+"""
+import sys
+from pathlib import Path
+
 import numpy as np                   # 🔵 NumPy
 import pandas as pd                 # 🟡 Pandas
 import matplotlib.pyplot as plt     # 🔴 Matplotlib
 
-# 🟡 Step 1: Load the CSV file
-data = pd.read_csv(r"C:\Users\visha\OneDrive\Desktop\Car Sell Dataset.csv")
+# 🟡 Step 1: Load the CSV file (path from the command line, default data/car_sales.csv)
+csv_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "data" / "car_sales.csv"
+if not csv_path.exists():
+    sys.exit(f"Dataset not found: {csv_path}\nUsage: python Car_sales_project.py path/to/car_sales.csv")
+data = pd.read_csv(csv_path)
 
 # 🟡 Step 2: Create DataFrame
 df = pd.DataFrame(data)
